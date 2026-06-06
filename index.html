@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer Programming Quiz</title>
+  <meta name="description" content="20 dakikalık süre sınırlı, local storage destekli ve detaylı açıklamalı bilgisayar programlama test uygulaması.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Topbar: Displays ONLY 'Computer Programming' -->
+  <header class="topbar" id="app-topbar">
+    <h1 class="topbar-title" id="topbar-heading">Computer Programming</h1>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+    <!-- Decorative background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="quiz-card" id="quiz-main-card">
+      <!-- Autosave Status Indicator -->
+      <div class="autosave-status" id="save-indicator" style="display: none;">
+        <span class="autosave-dot"></span>
+        <span id="save-text">Kaydedildi</span>
+      </div>
+
+      <!-- 0. EXAM SELECTION SCREEN -->
+      <section class="screen active" id="selection-screen">
+        <div class="start-header">
+          <h2 class="start-title">Sınav Seçimi</h2>
+          <p class="start-subtitle">Çözmek istediğiniz sınavı listeden seçerek devam edin.</p>
+        </div>
+
+        <div class="exams-list-container" id="exams-list">
+          <!-- Loaded dynamically -->
+        </div>
+      </section>
+
+      <!-- 1. START SCREEN -->
+      <section class="screen" id="start-screen">
+        <div class="start-header">
+          <h2 class="start-title" id="welcome-title">Programlama Bilgini Test Et!</h2>
+          <p class="start-subtitle" id="welcome-subtitle">Bilgisayar programlama dünyasına dair temel ve ileri düzey kavramlar.</p>
+        </div>
+
+        <div class="quiz-features">
+          <div class="feature-box">
+            <span class="feature-icon">⏱️</span>
+            <h3 class="feature-title">20 Dakika Süre</h3>
+            <p class="feature-desc">Zaman yönetimini iyi yap, sınav süresi bitince otomatik tamamlanır.</p>
+          </div>
+          <div class="feature-box">
+            <span class="feature-icon">📝</span>
+            <h3 class="feature-title" id="start-question-count">15 Soru</h3>
+            <p class="feature-desc">Seçilen sınav kapsamındaki tüm çoktan seçmeli sorular.</p>
+          </div>
+          <div class="feature-box">
+            <span class="feature-icon">💾</span>
+            <h3 class="feature-title">Otomatik Kayıt</h3>
+            <p class="feature-desc">Sayfa yenilense bile kaldığın yerden, kalan sürenle devam et.</p>
+          </div>
+          <div class="feature-box">
+            <span class="feature-icon">💡</span>
+            <h3 class="feature-title">Detaylı Açıklamalar</h3>
+            <p class="feature-desc">Sınav bitiminde tüm yanlış ve doğrularının nedenlerini gör.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; display: flex; justify-content: center; gap: 1rem;">
+          <button class="btn btn-secondary" id="back-to-selection-btn">Sınav Listesine Dön</button>
+          <button class="btn btn-primary" id="start-quiz-btn">Sınavı Başlat</button>
+        </div>
+      </section>
+
+      <!-- 2. QUIZ ACTIVE SCREEN -->
+      <section class="screen" id="quiz-screen">
+        <div class="quiz-header">
+          <div class="progress-label" id="question-index-label">Soru: 0 / 0</div>
+          
+          <div class="timer-container" id="timer-display-box" title="Kalan Süre">
+            <span>⏱️</span>
+            <span id="timer-display">20:00</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+
+        <!-- Question Section -->
+        <div class="question-container">
+          <div class="question-text" id="question-text">
+            <!-- Question template loaded dynamically -->
+          </div>
+        </div>
+
+        <!-- Options Container -->
+        <div class="options-grid" id="options-container">
+          <!-- Options loaded dynamically -->
+        </div>
+
+        <!-- Question Explanation (hidden by default during active test, revealed when answered) -->
+        <div class="explanation-box" id="quiz-explanation-box" style="display: none; margin-bottom: 2.5rem;">
+          <div class="explanation-title">💡 Açıklama</div>
+          <div class="explanation-text" id="quiz-explanation-text"></div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="quiz-controls">
+          <button class="btn btn-secondary" id="prev-btn" disabled>Önceki Soru</button>
+          <button class="btn btn-primary" id="next-btn">Sonraki Soru</button>
+        </div>
+
+        <!-- Quick Navigation Jumps -->
+        <div class="quick-nav" id="quick-nav-container">
+          <!-- Dots loaded dynamically -->
+        </div>
+      </section>
+
+      <!-- 3. RESULTS SCREEN -->
+      <section class="screen" id="results-screen">
+        <div class="results-summary">
+          <div class="score-ring-container">
+            <svg class="score-ring" width="160" height="160">
+              <defs>
+                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <circle class="score-ring-circle-bg" cx="80" cy="80" r="70" />
+              <circle class="score-ring-circle" id="score-circle-progress" cx="80" cy="80" r="70" />
+            </svg>
+            <div class="score-text-overlay">
+              <span class="score-percentage" id="score-percentage-text">0%</span>
+              <span class="score-fraction" id="score-fraction-text">0 / 0 Doğru</span>
+            </div>
+          </div>
+
+          <h2 class="result-message" id="result-message-heading">Tebrikler, Tamamladın!</h2>
+          <p class="result-description" id="result-desc-text">Sınavı başarıyla bitirdin. Sonuçlarını aşağıda inceleyebilirsin.</p>
+        </div>
+
+        <!-- Statistics Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-val correct" id="stat-correct">0</span>
+            <span class="stat-lbl">Doğru</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val incorrect" id="stat-incorrect">0</span>
+            <span class="stat-lbl">Yanlış</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val unanswered" id="stat-unanswered">0</span>
+            <span class="stat-lbl">Boş</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val time" id="stat-time">00:00</span>
+            <span class="stat-lbl">Harcanan Süre</span>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button class="btn btn-secondary" id="results-back-btn">Sınav Listesine Dön</button>
+          <button class="btn btn-primary" id="restart-btn">Sınavı Yeniden Başlat</button>
+        </div>
+
+        <!-- Detailed Review & Explanations -->
+        <div class="review-section">
+          <h3 class="review-title">Soru Çözümleri ve Açıklamalar</h3>
+          <div class="review-list" id="review-list-container">
+            <!-- Review items loaded dynamically -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Load Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

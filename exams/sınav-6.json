@@ -1,0 +1,194 @@
+[
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nint val = 8;\nif (val > 18);\n{\n    val = 29;\n}\nprintf(\"%d\", val);\n```",
+    "options": [
+      "8",
+      "29",
+      "0",
+      "Compiler Error"
+    ],
+    "answerIndex": 1,
+    "explanation": "The semicolon immediately following the 'if' condition terminates the conditional statement. This makes it a null statement, meaning the conditional check has no effect. The block { val = 29; } is then executed unconditionally, changing the value to 29.",
+    "id": 1
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nint total = 0;\nfor (int i = 0; i < 9; i++);\n{\n    total++;\n}\nprintf(\"%d\", total);\n```",
+    "options": [
+      "0",
+      "1",
+      "9",
+      "Compiler Error"
+    ],
+    "answerIndex": 1,
+    "explanation": "The semicolon at the end of the 'for' loop header terminates the loop. The loop iterates 9 times doing nothing (a null statement). Once the loop terminates, the following block { total++; } is executed exactly once, incrementing total to 1.",
+    "id": 2
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\ndouble factor = 9 / 4;\nprintf(\"%.1f\", factor);\n```",
+    "options": [
+      "2.2",
+      "2.0",
+      "2",
+      "0.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "In C, when both operands of the division operator are integers, integer division is performed. Thus, 9 / 4 evaluates to the integer 2. This integer value is then implicitly converted/promoted to a double (2.0) when assigned to factor.",
+    "id": 3
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nint num = 13 + 3.8;\nprintf(\"%d\", num);\n```",
+    "options": [
+      "16.8",
+      "16",
+      "13",
+      "Compiler Error"
+    ],
+    "answerIndex": 1,
+    "explanation": "The expression '13 + 3.8' mixes an integer and a floating-point number, which promotes the operation to a double, resulting in 16.8. However, because the target variable num is declared as an 'int', the fractional part is truncated, leaving only the integer part (16).",
+    "id": 4
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nint a = 4;\na *= 5 + 3;\nprintf(\"%d\", a);\n```",
+    "options": [
+      "23",
+      "32",
+      "20",
+      "Compiler Error"
+    ],
+    "answerIndex": 1,
+    "explanation": "The addition operator (+) has higher precedence than the compound assignment operator (*=). Therefore, the expression '5 + 3' is evaluated first (equal to 8). Then, a is multiplied by that result: a = 4 * 8 = 32.",
+    "id": 5
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nint y = 24;\ny -= 9 - 5;\nprintf(\"%d\", y);\n```",
+    "options": [
+      "10",
+      "20",
+      "15",
+      "Compiler Error"
+    ],
+    "answerIndex": 1,
+    "explanation": "The subtraction operator (-) has higher precedence than the compound assignment operator (-=). Therefore, the expression '9 - 5' is evaluated first (equal to 4). Then, y is decremented by that result: y = 24 - 4 = 20.",
+    "id": 6
+  },
+  {
+    "question": "Which of the following data types CANNOT be used as the controlling expression in a C switch statement?",
+    "options": [
+      "char",
+      "int",
+      "float",
+      "short"
+    ],
+    "answerIndex": 2,
+    "explanation": "A switch statement in C requires the controlling expression to evaluate to an integer or character type. Floating-point types like float are not allowed and will cause a compilation error.",
+    "id": 7
+  },
+  {
+    "question": "What is the result of attempting to compile and run the following C snippet?\n\n```c\ndouble x = 7.08;\nswitch (x) {\n    case 7:\n        printf(\"Match\");\n        break;\n    default:\n        printf(\"Default\");\n}\n```",
+    "options": [
+      "It prints \"Match\".",
+      "It prints \"Default\".",
+      "It causes a compilation error because a double cannot be used in a switch statement.",
+      "It causes a runtime crash."
+    ],
+    "answerIndex": 2,
+    "explanation": "In C, the expression inside switch() must evaluate to an integer type (such as char, int, short, or long). Using a double or float will cause a compiler error.",
+    "id": 8
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nint i = 0;\nwhile (i < 4) {\n    printf(\"%d \", i);\n    i =+ 1;\n}\n```",
+    "options": [
+      "0 1 2 ... up to 3",
+      "0 0 0 ... (infinite loop)",
+      "0 1 1 1 1 ... (infinite loop)",
+      "Compiler Error"
+    ],
+    "answerIndex": 2,
+    "explanation": "The expression i =+ 1 is not the += compound assignment operator. Instead, it is interpreted as assigning positive one (+1) to the variable. Thus, in every iteration after the first, the variable is set to 1. Since 1 is always less than the limit, the loop runs infinitely, printing '0 1 1 1...'",
+    "id": 9
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nint num = 9;\nwhile (num > 0) {\n    printf(\"%d \", num);\n}\n```",
+    "options": [
+      "Prints numbers from 9 down to 1.",
+      "Prints 9 once and exits.",
+      "Prints 9 repeatedly in an infinite loop.",
+      "Compiler Error"
+    ],
+    "answerIndex": 2,
+    "explanation": "The loop variable num is initialized to 9. Because there is no instruction inside the loop body that modifies/decrements num, the loop condition 'num > 0' remains true indefinitely, resulting in an infinite loop.",
+    "id": 10
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nint val = 23;\nint *ptr = &val;\n*ptr = 69;\nprintf(\"%d\", val);\n```",
+    "options": [
+      "23",
+      "69",
+      "Address of the pointer",
+      "Compiler Error"
+    ],
+    "answerIndex": 1,
+    "explanation": "The pointer variable ptr stores the address of val. By dereferencing ptr using '*ptr = 69', we modify the value stored at that address, which directly updates the value of val to 69.",
+    "id": 11
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nint a = 15;\nint y = 21;\nint *p = &a;\np = &y;\n*p = 48;\nprintf(\"%d %d\", a, y);\n```",
+    "options": [
+      "15 21",
+      "48 21",
+      "15 48",
+      "48 48"
+    ],
+    "answerIndex": 2,
+    "explanation": "Initially, the pointer p points to a. Then, the statement 'p = &y' updates p to point to y. When '*p = 48' is executed, the value of the variable pointed to by p (y) is changed to 48. a remains unchanged at 15.",
+    "id": 12
+  },
+  {
+    "question": "If an array is declared as `int data[28];`, which expression correctly accesses the last element of the array?",
+    "options": [
+      "data[28]",
+      "data[27]",
+      "data[0]",
+      "data[29]"
+    ],
+    "answerIndex": 1,
+    "explanation": "In C, arrays are zero-indexed. An array declared with size N has valid indices from 0 to N - 1. Therefore, the last element of an array of size 28 is at index 27.",
+    "id": 13
+  },
+  {
+    "question": "Which of the following is the correct syntax to dynamically allocate an array of 25 `float` elements in C?",
+    "options": [
+      "float *arr = malloc(25 * float);",
+      "float *arr = malloc(25 * sizeof(float));",
+      "float *arr = malloc(sizeof(float));",
+      "float *arr = new float[25];"
+    ],
+    "answerIndex": 1,
+    "explanation": "The malloc function in C allocates a block of memory specified by the total number of bytes. To allocate an array of 25 elements of type 'float', you must multiply the number of elements (25) by the byte size of one element, obtained via sizeof(float).",
+    "id": 14
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nchar s1[] = \"grape\";\nchar s2[] = \"grape\";\nif (strcmp(s1, s2) == 0) {\n    printf(\"Identical\");\n} else {\n    printf(\"Different\");\n}\n```",
+    "options": [
+      "Identical",
+      "Different",
+      "Compiler Error",
+      "Undefined Behavior"
+    ],
+    "answerIndex": 0,
+    "explanation": "The standard strcmp function compares two strings character by character. If both strings are identical, it returns 0. Thus, the comparison strcmp(s1, s2) == 0 is true, and 'Identical' is printed.",
+    "id": 15
+  },
+  {
+    "question": "What is the output of the following C snippet?\n\n```c\nchar dest[30] = \"User\";\nchar src[] = \"Path\";\nstrcat(dest, src);\nprintf(\"%s\", dest);\n```",
+    "options": [
+      "User",
+      "Path",
+      "UserPath",
+      "PathUser"
+    ],
+    "answerIndex": 2,
+    "explanation": "The strcat function concatenates (appends) the source string ('Path') to the end of the destination string ('User'). Since dest has sufficient buffer size (30 bytes), the output is the concatenated string 'UserPath'.",
+    "id": 16
+  }
+]
